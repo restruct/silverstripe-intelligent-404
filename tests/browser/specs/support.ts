@@ -97,6 +97,5 @@ export async function redirectChain(response: Response): Promise<Array<[number, 
  * told to style, so the specs select on that. The unit suite checks the old class is still there.
  */
 export function suggestions(page: Page) {
-    // return page.locator('ul[class~="404options"] li a');
     return page.locator('ul.intelligent404-options li a');
 }
