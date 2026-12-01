@@ -105,7 +105,6 @@ class Intelligent404
 
             # Use the guarded $request from above: REQUEST_URI is absent when the error page controller
             # runs outside a web request (CLI), and reading it unguarded raised an "Undefined array key" warning
-//            $extract = preg_match('/^([a-z0-9\.\_\-\/]+)/i', (string) $_SERVER['REQUEST_URI'], $rawString);
             $extract = preg_match('/^([a-z0-9\.\_\-\/]+)/i', (string) $request, $rawString);
 
             if ($extract) {
@@ -118,10 +117,6 @@ class Intelligent404
                 $results_list = [];
 
                 # Read through the seam, which normalises the configured class names (see getConfiguredClasses())
-//                $data_objects = Config::inst()->get(self::class, 'data_objects');
-//                if (!$data_objects || !is_array($data_objects)) {
-//                    return;
-//                }
                 $data_objects = self::getConfiguredClasses();
                 if (!$data_objects) {
                     return;
@@ -136,7 +131,6 @@ class Intelligent404
                     # leading-backslash form once the class happens to be loaded already.
                     # The keys arrive normalised from getConfiguredClasses(), where the call now lives
                     # so a test can reach it (in a test run every class is loaded, which hides the bug here)
-//                    $class = self::normaliseClassName((string) $class);
 
                     if (
                         !ClassInfo::exists($class) ||
@@ -148,7 +142,6 @@ class Intelligent404
                     $group = !empty($config['group']) ? $config['group'] : 'Pages';
 
                     if (empty($results_list[$group])) {
-//                        $results_list[$group] = ArrayList::create();
                         $results_list[$group] = $list_class::create();
                     }
 
@@ -320,7 +313,6 @@ class Intelligent404
         $owner = $this->getOwner();
         # Replacing means the page's own text shows in NEITHER layout: themes that print $Content, and themes that
         # print $ContentWithout404Options + $Intelligent404Options (see README, Template variables)
-//        $owner->ContentWithout404Options = DBHTMLVarchar::create()->setValue($owner->Content);
         $owner->ContentWithout404Options = DBHTMLVarchar::create()->setValue($resolution->replaceContent ? '' : $owner->Content);
         $owner->Intelligent404Options = DBHTMLVarchar::create()->setValue($resolution->content);
         $owner->Content = $resolution->replaceContent ? $resolution->content : $owner->Content . $resolution->content;
@@ -386,7 +378,6 @@ class Intelligent404
      */
     protected function isSafeIntelligent404Target(string $target, string $path): bool
     {
-//        $target = trim($target);
         # No trim(): it strips edge whitespace and NUL from what is checked, while the untrimmed target is what gets
         # sent. A target with any control character or space, at the edges too, is refused instead
         if (preg_match('/[\x00-\x20\x7f]/', $target)) {
@@ -442,11 +433,9 @@ class Intelligent404
      * @param string
      * @return 301 response / redirect
      */
-//    private function RedirectToPage($url) # : never (never-returns (die/throw method) return type, limits to PHP8.1+)
     private function RedirectToPage($url, int $code = 301) # : never (never-returns (die/throw method) return type, limits to PHP8.1+)
     {
         $response = HTTPResponse::create();
-//        $response->redirect($url, 301);
         $response->redirect($url, $code);
         throw new HTTPResponse_Exception($response);
     }
